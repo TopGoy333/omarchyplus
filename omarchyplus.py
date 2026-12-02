@@ -393,6 +393,7 @@ def main(argv=None):
     sub = parser.add_subparsers(dest="command")
     sub.add_parser("audit", help="Read-only installed apps, defaults, and cleanup candidates")
     sub.add_parser("guide", help="Open the beginner Markdown guide")
+    sub.add_parser("report", help="Original sectioned, read-only Omabloat report")
     scan = sub.add_parser("scan", help="Check bloat: read-only duplicate, age, and storage review")
     scan.add_argument("--paths", nargs="+", type=Path, help="Folders to scan (default: your Downloads folder)")
     scan.add_argument("--days", type=int, default=90, help="Last-modified age threshold (default: 90)")
@@ -414,6 +415,8 @@ def main(argv=None):
         if args.command == "guide":
             open_document(ROOT / "docs/START-HERE.md")
             return 0
+        if args.command == "report":
+            return subprocess.run(["bash", str(ROOT / "find-omarchy-bloat.sh")], check=False).returncode
         if args.command == "scan":
             from bloat_scan import scan_files, system_review, render, run_query
             require(args.days > 0 and 0 < args.seconds <= 300, "Use positive days and a time budget of 1–300 seconds.")

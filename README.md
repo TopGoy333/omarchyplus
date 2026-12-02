@@ -76,7 +76,14 @@ Log out and back in after replacing Folio to release old D-Bus/file-picker proce
 ### Check bloat
 
 Click the bar's **+** button, then **Check bloat** for an on-demand, read-only
-storage report in your terminal. It checks your Downloads folder by default:
+report styled like the [original Omabloat preview](https://github.com/TopGoy333/omabloat#see-it-working):
+a boxed title, colored section headings, package and web-app lists, largest home
+folders, orphan-package candidates, and review suggestions. It runs the bundled
+`find-omarchy-bloat.sh` through `./bin/omarchyplus report`. It never requests sudo,
+installs apps, removes anything, or saves a report. Color follows your terminal
+palette and is disabled when redirected or when `NO_COLOR` is set.
+
+The detailed file scanner remains available from the CLI and checks Downloads by default:
 
 ```bash
 ./bin/omarchyplus scan
@@ -143,8 +150,9 @@ qmllint -I /usr/share/omarchy/shell BarWidget.qml
 ```
 
 See the [release checks](docs/RELEASE.md) before publishing. The old Omabloat repo
-is retained as historical source; its overlapping scripts, Hermes installers,
-duplicate guides, and placeholder images are not copied into this repo.
+is the MIT-licensed source of the bundled read-only `find-omarchy-bloat.sh`.
+The report keeps its sectioned layout with terminal colors and individual-review
+suggestions; its installers and cleanup scripts are not bundled.
 
 Brief's Omarchy command integration is not included yet. Its custom pages need
 persistent storage and correct handling of in-app cache updates before release.

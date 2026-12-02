@@ -41,7 +41,9 @@ On a fresh supported Omarchy installation and an already-customized one:
 9. Remove selected optional apps, confirm exact transaction targets and report.
 10. Run an Omarchy update and check defaults, bindings, compatibility launchers,
     portals, and whether upstream reintroduced Folio.
-11. Open **Check bloat** from the popup and verify terminal results. Check duplicate
+11. Open **Check bloat** from the popup and verify the boxed title, colored sections,
+    package/web-app lists, and home-folder sizes. Confirm no sudo or cleanup runs.
+    Run `bin/omarchyplus scan` separately to check duplicate
     content, old/large files, skipped paths, and partial-scan notices. Confirm that
     file contents and modification times remain unchanged. Access times may change.
 12. Test LibreOffice with existing native, user Flatpak, and system Flatpak copies;

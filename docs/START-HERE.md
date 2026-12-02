@@ -59,10 +59,14 @@ a folder link, a browser file upload, and Show in folder.
 
 ## What cleanup means
 
-Open **Check bloat** from the OmarchyPlus bar panel to review duplicate content,
-old downloads, large files, orphan-package candidates, and cache/Trash/journal
-totals. This scan only reads data and prints a report. It does not delete or save
-anything. It scans Downloads by default; choose other folders with `scan --paths`.
+Open **Check bloat** from the OmarchyPlus bar panel for the original sectioned
+Omabloat report: optional packages, web-app launchers, largest home folders,
+orphan-package candidates, and review suggestions. Run `./bin/omarchyplus report`
+for the same report from a terminal. It does not delete or save anything.
+
+Use `./bin/omabloat` or `./bin/omarchyplus scan` for the detailed Downloads review:
+duplicates, old/large files, and cache/Trash/journal totals. Choose other folders
+with `scan --paths`.
 
 “Not modified in 90 days” does not mean “not used in 90 days.” Access timestamps
 are not reliable usage history, and scanning may update them. Duplicate files can

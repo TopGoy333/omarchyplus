@@ -71,7 +71,7 @@ BarWidget {
         text: strings.t("scan")
         focusable: true
         bordered: true
-        onClicked: root.launch("scan")
+        onClicked: root.launch("report")
       }
       Button {
         width: parent.width
