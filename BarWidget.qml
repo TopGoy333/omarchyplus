@@ -6,8 +6,11 @@ import qs.Ui
 BarWidget {
   id: root
   moduleName: "topgoy333.omarchyplus"
-  implicitWidth: button.implicitWidth
-  implicitHeight: button.implicitHeight
+  // On a vertical bar the host forces width to barSize (see BarModel.js), so we
+  // present a square-ish slot here too; on horizontal bars keep the button's own
+  // sizing untouched. `vertical` and `barSize` are injected by the base class.
+  implicitWidth: root.vertical ? root.barSize : button.implicitWidth
+  implicitHeight: root.vertical ? root.barSize : button.implicitHeight
   property bool popupOpen: false
   function close() { popupOpen = false }
 
