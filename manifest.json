@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "topgoy333.omarchyplus",
+  "name": "OmarchyPlus",
+  "version": "0.1.0",
+  "author": "TopGoy333",
+  "license": "MIT",
+  "description": "Beginner apps including Dolphin, Bazaar and LibreOffice, plus read-only duplicate and storage checks.",
+  "kinds": ["bar-widget"],
+  "entryPoints": {"barWidget": "BarWidget.qml"},
+  "barWidget": {
+    "displayName": "OmarchyPlus",
+    "description": "Check bloat, set up apps, or open the beginner guide.",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

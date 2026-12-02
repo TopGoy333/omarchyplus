@@ -1,37 +1,18 @@
-> **First-time setup**: Customize this file for your project. Prompt the user to customize this file for their project.
-> If you can run shell commands, run `mint instructions` before any Mintlify task. It prints current guidance for this CLI version. Check it before:
-> - building automations, CI, or scripts for these docs (Mintlify has built-in automations, Autopilot, and CI checks)
-> - changing who can read the docs, publishing, custom domains, or AI and agent features (MCP, llms.txt, skill.md, assistant)
->
-> If `mint` is not installed or says "Unknown command", run `npx mint@latest instructions`.
-> For broader Mintlify product knowledge, install the Mintlify skill: `npx skills add https://mintlify.com/docs`
+# OmarchyPlus
 
-# Documentation project instructions
+Beginner setup and optional Omabloat cleanup for Omarchy. The Python CLI is the
+source of truth; the QML plugin opens it in a terminal.
 
-## About this project
-
-- This is a documentation site built on [Mintlify](https://mintlify.com)
-- Pages are MDX files with YAML frontmatter
-- Configuration lives in `docs.json`
-- Use the Mintlify MCP server, `https://mcp.mintlify.com`, to edit content and settings via MCP
-- Use the Mintlify docs MCP server, `https://www.mintlify.com/docs/mcp`, to query information about using Mintlify via MCP
-
-## Terminology
-
-{/* Add product-specific terms and preferred usage */}
-{/* Example: Use "workspace" not "project", "member" not "user" */}
-
-## Style preferences
-
-{/* Add any project-specific style rules below */}
-
-- Use active voice and second person ("you")
-- Keep sentences concise — one idea per sentence
-- Use sentence case for headings
-- Bold for UI elements: Click **Settings**
-- Code formatting for file names, commands, paths, and code references
-
-## Content boundaries
-
-{/* Define what should and shouldn't be documented */}
-{/* Example: Don't document internal admin features */}
+- Audit and preview modes must be read-only, including no log/cache writes.
+- Never edit `/usr/share/omarchy` or execute downloaded shell scripts.
+- Use subprocess argument arrays, never shell interpolation.
+- Install and verify replacements before removing an old application.
+- Only remove explicitly selected allowlisted packages with `pacman -R`.
+  Never recursively remove dependencies, bypass dependency checks, or auto-remove orphans.
+- Back up user configuration and record partial failures honestly.
+- Do not claim speed or memory gains without measurements.
+- Run `python3 -B -m unittest discover -s tests -v` after backend changes.
+- Validate QML with the installed Omarchy plugin tools.
+- Test destructive integration in a disposable Omarchy VM, not the developer's desktop.
+- Brief cache persistence remains a separate integration. Do not ship the old
+  cache-only wrapper as a working solution.

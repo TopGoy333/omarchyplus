@@ -1,0 +1,7 @@
+{
+  "tooltip": "OmarchyPlus — setup and storage review",
+  "description": "Check storage candidates without deleting anything. Results open in your terminal.",
+  "scan": "Check bloat",
+  "setup": "Set up apps",
+  "guide": "Beginner guide"
+}
