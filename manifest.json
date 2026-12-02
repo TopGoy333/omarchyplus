@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "id": "topgoy333.omarchyplus",
   "name": "OmarchyPlus",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "author": "TopGoy333",
   "license": "MIT",
-  "description": "Beginner apps including Dolphin, Bazaar and LibreOffice, plus read-only duplicate and storage checks.",
+  "description": "Beginner apps including Dolphin, Bazaar and LibreOffice, plus the original-style read-only Omabloat report.",
   "kinds": ["bar-widget"],
   "entryPoints": {"barWidget": "BarWidget.qml"},
   "barWidget": {

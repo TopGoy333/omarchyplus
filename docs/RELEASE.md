@@ -1,16 +1,20 @@
 # Release checks
 
-The current source is a development preview. Do not advertise stable compatibility
-until the desktop integration matrix below has been exercised in disposable VMs.
+## 1.0.0 — December 2, 2026
 
-Local checks completed on December 2, 2026: 38 Python tests, manifest validation,
-QML lint, and a rendered bar-widget preview without QML errors. The read-only audit
-was checked on Omarchy `4.0.0.r8690.gc976422-1`. This does not establish compatibility
-with every marketplace runtime. Package installation/removal was not run on the
-developer's desktop. The captured widget is in `preview.png`.
-The expanded popup compiles and its open state reports no QML errors in the
-preview harness; that harness captures only the bar strip, so full popup layout
-and button interaction still need a live desktop check.
+- Fixed **Check bloat** to invoke `omarchyplus report`, which runs the bundled
+  `find-omarchy-bloat.sh` instead of the detailed Downloads scanner.
+- Restored the original Omabloat layout: boxed title, colored section headings,
+  optional packages, web-app launchers, largest home folders, and orphan candidates.
+- Kept the plain **+** bar icon and read-only behavior: no setup, sudo, deletion,
+  or report persistence. Detailed file scanning remains available via the CLI.
+- Jimmy confirmed the installed button works locally and approved the report.
+
+Validation: 44 Python tests, Bash syntax check, manifest validation, QML lint,
+and a rendered bar-widget preview passed. The report also completed against the
+local home directory. These checks do not establish compatibility with every
+marketplace runtime. Package installation/removal and recovery still require the
+disposable-VM matrix below; they were not exercised on the developer's desktop.
 
 ## Automated checks
 

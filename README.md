@@ -1,11 +1,15 @@
-# OmarchyPlus
+# OmarchyPlus 1.0.0
 
 A guided beginner setup for Omarchy: familiar apps, a graphical app store, plugin
 management, and optional cleanup with explanations and backups.
 
-**Development preview.** The backend has automated tests; a complete installation
-and recovery run in a disposable Omarchy desktop is still required before a stable
-release. No marketplace submission has been made.
+**Version 1.0.0** fixes **Check bloat** to open the original-style, read-only
+Omabloat report, with a boxed title and readable colored sections. The bar icon
+remains a plain **+**. The button has been confirmed working locally.
+
+App installation and recovery still need the complete disposable-VM integration
+checks described in [release checks](docs/RELEASE.md). No marketplace submission
+has been made.
 
 ## What you get
 
