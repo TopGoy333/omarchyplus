@@ -38,8 +38,9 @@ Flatpak runtimes can increase disk usage.
 ## Start
 
 Requirements: Omarchy with its current Lua Hyprland configuration for the Dolphin
-migration, Python 3.10+, pacman, a regular desktop user with sudo access, and internet
-access when installing. Omarchy's installers supply app dependencies. The Dolphin
+migration, Python 3.10+, pacman, and internet access when installing. Audit, bloat,
+and scan stay read-only; only optional cleanup uses `sudo`, asked for explicitly after
+dependency checks. Omarchy's installers supply app dependencies. The Dolphin
 migration requires `~/.local/bin` first in the desktop PATH and a working Hyprland
 session. Legacy `.conf` Hyprland setups are refused before that migration.
 
@@ -50,8 +51,11 @@ cd omarchyplus
 ./bin/omabloat
 ```
 
+Omarchy installs plugins from git directly (`omarchy plugin add`); cloning then running
+the CLI is also supported. Either way it stays read-only until you choose setup or cleanup.
+
 **Only want the bloat report? Stop here.** `bin/omabloat`, `bin/omarchyplus`
-without arguments, and the panel's **Check bloat** button always scan read-only.
+without arguments, and the panel's **Check bloat** button always scans read-only.
 They never run setup, request sudo, or apply cleanup, regardless of previous runs.
 `bin/omabloat` does not accept setup, cleanup, or `--apply` options.
 
@@ -83,12 +87,12 @@ Log out and back in after replacing Folio to release old D-Bus/file-picker proce
 
 ### Check bloat
 
-Click the bar's **+** button, then **Check bloat** for an on-demand, read-only
-report styled like the [original Omabloat preview](https://github.com/TopGoy333/omabloat#see-it-working):
+Click the bar's **+** button, then **Check bloat** for an on-demand report styled like
+the [original Omabloat preview](https://github.com/TopGoy333/omabloat#see-it-working):
 a boxed title, colored section headings, package and web-app lists, largest home
 folders, orphan-package candidates, and review suggestions. It runs the bundled
-`find-omarchy-bloat.sh` through `./bin/omarchyplus report`. It never requests sudo,
-installs apps, removes anything, or saves a report. Color follows your terminal
+`find-omarchy-bloat.sh` through `./bin/omarchyplus report`, is always read-only, never
+requests sudo or installs apps, removes nothing, and saves no report. Color follows your terminal
 palette and is disabled when redirected or when `NO_COLOR` is set.
 
 The detailed file scanner remains available from the CLI and checks Downloads by default:
