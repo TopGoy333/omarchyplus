@@ -11,6 +11,10 @@ App installation and recovery still need the complete disposable-VM integration
 checks described in [release checks](docs/RELEASE.md). No marketplace submission
 has been made.
 
+![OmarchyPlus bloat report](docs/omarchyplus-bloat-report.png)
+
+The **Check bloat** report is read-only and interactive — it lists what's taking space (optional preinstalled packages, web-app launchers, top disk consumers, orphaned candidates, installed graphical utilities) and then asks *you* individually what to act on. It never removes anything by itself; removal only happens later through Omarchy menu → Remove → Package after you choose. This screenshot is from one user's machine and shows real folder sizes — treat it as an example of the layout, not a recommendation for your system.
+
 ## What you get
 
 | Choice | Purpose |
