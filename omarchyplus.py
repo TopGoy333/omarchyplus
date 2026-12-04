@@ -28,8 +28,8 @@ APPS = {
     "brave": "Install standard Brave and make it the default browser. Keep existing browser data.",
     "steam": "Install Steam through Omarchy's graphics-driver-aware installer; Steam may open.",
     "tailscale": "Enable Tailscale, sign in, accept routes, enable Taildrop, and add its bar integration.",
-    "update-center": "Install/enable Update Center. It checks available updates and provides reminders.",
-    "plugin-manager": "Install/enable Omaplug to manage your shell plugins.",
+    "update-center": "Manual setup: review Update Center using the setup guide; no automatic install or enable.",
+    "plugin-manager": "Manual setup: review Omaplug using the setup guide; no automatic install or enable.",
 }
 RECOMMENDED = ["dolphin", "bazaar", "libreoffice", "brave", "steam", "update-center", "plugin-manager"]
 REMOVABLE = {
@@ -325,18 +325,13 @@ def setup_app(run, name):
         status = query("tailscale", "status", "--json")
         require(status.returncode == 0 and json.loads(status.stdout).get("BackendState") == "Running", "Tailscale still needs authentication.")
     elif name in PLUGINS:
-        plugin_id, url = PLUGINS[name]
-        manifest = config_home() / "omarchy/plugins" / plugin_id / "manifest.json"
-        if manifest.exists():
-            require(json.loads(manifest.read_text()).get("id") == plugin_id, "Existing plugin ID mismatch.")
-            run.command("omarchy", "plugin", "enable", plugin_id)
-        else:
-            run.command("omarchy", "plugin", "add", url, "--enable")
-        require(manifest.is_file(), f"Plugin installation did not complete: {plugin_id}")
-        plugins = query("omarchy", "plugin", "list", "--json")
-        require(plugins.returncode == 0, "Could not verify plugin enabled state.")
-        require(any(item.get("id") == plugin_id and item.get("enabled") for item in json.loads(plugins.stdout)),
-                f"Plugin is installed but not enabled: {plugin_id}")
+        _, url = PLUGINS[name]
+        detail = (f"Manual action required: review {url} and follow its installation instructions. "
+                  "OmarchyPlus did not install, update, or enable this plugin. "
+                  f"See {ROOT / 'docs/START-HERE.md'}.")
+        print(detail)
+        run.event(name, "manual-action-required", detail)
+        return
     run.event(name, "verified", APPS[name])
 
 

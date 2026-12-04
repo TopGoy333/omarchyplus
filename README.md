@@ -8,8 +8,7 @@ Omabloat report, with a boxed title and readable colored sections. The bar icon
 remains a plain **+**. The button has been confirmed working locally.
 
 App installation and recovery still need the complete disposable-VM integration
-checks described in [release checks](docs/RELEASE.md). No marketplace submission
-has been made.
+checks described in [release checks](docs/RELEASE.md).
 
 ![OmarchyPlus bloat report](docs/omarchyplus-bloat-report.png)
 
@@ -24,8 +23,8 @@ The **Check bloat** report is read-only and interactive — it lists what's taki
 | LibreOffice | Documents, spreadsheets, and presentations; reuse existing native/Flatpak installations |
 | Brave | Standard Brave browser, configured as your default |
 | Steam | Omarchy's Steam installer with hardware-specific driver setup |
-| Update Center | Pending updates and reminders from `liambeck99/omarchy-update-center` |
-| Plugin Manager | Omaplug from `fross100/omaplug` |
+| Update Center (manual setup) | Guide links to `liambeck99/omarchy-update-center`; no automatic installation or enablement |
+| Plugin Manager (manual setup) | Guide links to `fross100/omaplug`; no automatic installation or enablement |
 | Tailscale (optional) | Connect your devices; requires sign-in and changes networking/service settings |
 
 Omabloat is now the **read-only storage review inside OmarchyPlus**. It reports
@@ -71,6 +70,10 @@ Choose this separately if you want app replacements and installations:
 Setup opens [START-HERE.md](docs/START-HERE.md), lets you choose each item, previews
 your choices, and asks before applying. Package managers retain their own prompts.
 A download or clone alone cannot open a guide; the setup command does that.
+
+Update Center and Plugin Manager selections only display manual setup links and
+record `manual-action-required` in the report. OmarchyPlus leaves both new and
+existing installations untouched. See [manual plugin setup](docs/START-HERE.md#manual-plugin-setup).
 
 Run only the choices you want:
 

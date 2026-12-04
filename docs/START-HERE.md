@@ -9,6 +9,23 @@ cleanup, or automatic switch into apply mode. Initial app setup is the separate
 **Set up apps** action; you can skip it entirely. Running `./bin/omarchyplus`
 without arguments also defaults to the read-only scan.
 
+## Manual plugin setup
+
+OmarchyPlus does not install, update, or enable Update Center or Plugin Manager,
+including copies already installed. Selecting either in setup displays a link and
+records **manual-action-required**, rather than reporting installation success.
+
+- [Update Center](https://github.com/liambeck99/omarchy-update-center): update checks and reminders.
+- [Plugin Manager (Omaplug)](https://github.com/fross100/omaplug): manage shell plugins.
+
+If you want either plugin, review its source and installation instructions at the
+links above, then install and enable it yourself. You can also skip them; the other
+OmarchyPlus setup choices work independently.
+
+Automatic installation is deferred because the supported installer downloads a
+moving default branch without a commit-pinning option. OmarchyPlus cannot use it
+to install a reviewed revision and verify the repository and commit before enabling.
+
 ## Your choices
 
 - **Dolphin** replaces Files (the Folio package). KDE's file manager gives you a

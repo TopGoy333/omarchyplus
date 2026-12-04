@@ -195,13 +195,24 @@ class MigrationTests(unittest.TestCase):
                 app.setup_app(run, 'bazaar')
         self.assertFalse(any(call.args[:2] == ('flatpak', 'install') for call in run.command.call_args_list))
 
-    def test_installed_but_disabled_plugin_is_failure(self):
-        manifest = self.home / '.config/omarchy/plugins/omaplug/manifest.json'
-        manifest.parent.mkdir(parents=True)
-        manifest.write_text('{"id": "omaplug"}')
-        with patch.object(app, 'query', return_value=result('[{"id": "omaplug", "enabled": false}]')):
-            with self.assertRaises(RuntimeError):
-                app.setup_app(Mock(), 'plugin-manager')
+    def test_dependency_plugins_are_manual_for_new_and_existing_installs(self):
+        for name, (plugin_id, url) in app.PLUGINS.items():
+            for existing in (False, True):
+                with self.subTest(name=name, existing=existing):
+                    manifest = self.home / '.config/omarchy/plugins' / plugin_id / 'manifest.json'
+                    if existing:
+                        manifest.parent.mkdir(parents=True, exist_ok=True)
+                        manifest.write_text('{"id": "unexpected-existing-plugin"}')
+                    run = Mock()
+                    with patch.object(app, 'query') as query, contextlib.redirect_stdout(io.StringIO()) as output:
+                        app.setup_app(run, name)
+                    run.command.assert_not_called()
+                    query.assert_not_called()
+                    run.event.assert_called_once()
+                    self.assertEqual(run.event.call_args.args[:2], (name, 'manual-action-required'))
+                    self.assertIn(url, output.getvalue())
+                    if existing:
+                        self.assertEqual(manifest.read_text(), '{"id": "unexpected-existing-plugin"}')
 
     def test_failure_returns_nonzero_and_generates_report(self):
         run = Mock()
